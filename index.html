@@ -308,6 +308,13 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 .pkf li::before{content:'';position:absolute;inset-inline-start:0;top:.72em;width:6px;height:1px;background:var(--em)}
 .pkc{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-size:12.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--em);letter-spacing:.02em}
 @media(min-width:760px){.pklist{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}}
+
+/* faq */
+.faqs{padding:80px 22px 60px}
+.fq{border-top:1px solid var(--line);padding:24px 0 22px;opacity:calc(.35 + var(--p,0)*.65);transform:translateY(calc((1 - var(--p,0))*16px))}
+.fqq{font-family:'KufiBlk','Noto Kufi Arabic',sans-serif;font-weight:900;font-size:clamp(17px,4.6vw,26px);line-height:1.45}
+.fqa{font-size:13px;line-height:1.9;color:var(--mute);margin-top:9px;max-width:34em}
+@media(min-width:760px){.fqlist{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}}
 </style></head><body><div id="root"><div class="c1">
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <div class="vign"></div>
@@ -687,8 +694,27 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
   </div>
 </section>
 
-<section class="end" id="end" data-sec data-idx="٠٩">
-  <p class="lab">٠٩ · تواصل</p>
+<section class="faqs" id="faq" data-sec data-idx="٠٩">
+  <p class="lab" data-r>٠٩ · الأسئلة الشائعة</p>
+  <p class="lead2" data-r>إجابات واضحة على الاستفسارات الشائعة.</p>
+  <div class="fqlist">
+    <article class="fq" data-r>
+      <h3 class="fqq">ما هي مدة التعاقد المعتادة؟</h3>
+      <p class="fqa">تتراوح من جلسة عبر الإنترنت لمدة ساعة واحدة إلى برامج تحول تستمر لعدة أشهر.</p>
+    </article>
+    <article class="fq" data-r>
+      <h3 class="fqq">هل تعملون مع الشركات الناشئة؟</h3>
+      <p class="fqa">نعم — نحن متخصصون في البناء التنظيمي من الصفر إلى التشغيل.</p>
+    </article>
+    <article class="fq" data-r>
+      <h3 class="fqq">ما هي الصناعات التي تخدمونها؟</h3>
+      <p class="fqa">أكثر من 15 صناعة، مع تخصص عميق في السلع والتمويل والشركات الكبرى.</p>
+    </article>
+  </div>
+</section>
+
+<section class="end" id="end" data-sec data-idx="١٠">
+  <p class="lab">١٠ · تواصل</p>
   <p class="big2" data-scrub data-i18n-html="ما يُكتب <em>يُنفَّذ.</em>">ما يُكتب <em>يُنفَّذ.</em></p>
   <a class="mail" id="mail" href="mailto:karim@mekkycs.com" data-cur="اكتب">karim@mekkycs.com</a>
   <a class="tel" href="tel:+201020094446" dir="ltr">+20 102 009 4446</a>
@@ -990,7 +1016,7 @@ const I18N = {
 
 const I18N_PK = {
   "٠٨ · نماذج العمل": ["08 · Engagement models", "08 · Modèles d'intervention"],
-  "٠٩ · تواصل": ["09 · Contact", "09 · Contact"],
+  "١٠ · تواصل": ["10 · Contact", "10 · Contact"],
   "موصى به": ["Recommended", "Recommandé"],
   "باقات استشارية مرنة مصممة لكل مرحلة من مراحل النمو.": ["Flexible consulting packages designed for every stage of growth.", "Des offres de conseil flexibles conçues pour chaque étape de votre croissance."],
   "اطلب عرضاً": ["Request a proposal", "Demander une proposition"],
@@ -1020,6 +1046,17 @@ const I18N_PK = {
   "استشارات أسواق السلع": ["Commodities market advisory", "Conseil en marchés des matières premières"],
 };
 for (const k in I18N_PK) I18N[k] = I18N_PK[k];
+const I18N_FAQ = {
+  "٠٩ · الأسئلة الشائعة": ["09 · Frequently Asked Questions", "09 · Foire Aux Questions"],
+  "إجابات واضحة على الاستفسارات الشائعة.": ["Clear answers to common inquiries.", "Des réponses claires à vos interrogations."],
+  "ما هي مدة التعاقد المعتادة؟": ["How long is a typical engagement?", "Quelle est la durée typique d'une mission ?"],
+  "تتراوح من جلسة عبر الإنترنت لمدة ساعة واحدة إلى برامج تحول تستمر لعدة أشهر.": ["It ranges from a 1-hour online session to multi-month transformation programs.", "Elle varie d'une séance en ligne d'une heure à des programmes de transformation s'étalant sur plusieurs mois."],
+  "هل تعملون مع الشركات الناشئة؟": ["Do you work with startups?", "Travaillez-vous avec des startups ?"],
+  "نعم — نحن متخصصون في البناء التنظيمي من الصفر إلى التشغيل.": ["Yes — we specialize in organizational build-out from zero to operational.", "Oui — nous sommes spécialisés dans la structuration organisationnelle de zéro jusqu'au stade opérationnel."],
+  "ما هي الصناعات التي تخدمونها؟": ["What industries do you serve?", "Quels secteurs d'activité couvrez-vous ?"],
+  "أكثر من 15 صناعة، مع تخصص عميق في السلع والتمويل والشركات الكبرى.": ["15+ industries, with deep specialization in commodities, finance, and enterprise.", "Plus de 15 secteurs, avec une spécialisation forte dans les matières premières, la finance et les grandes entreprises."],
+};
+for (const k in I18N_FAQ) I18N[k] = I18N_FAQ[k];
 
 
 const LANG_KEY = 'mcs-lang';
