@@ -321,6 +321,10 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 .pkn{margin:1em 0}
 .fqq{margin:1em 0}
 .calc input{min-height:48px}
+
+/* form controls: keep the browser's own line box, as on the live build, so a host
+   reset's line-height cannot shrink the fields (the textarea keeps its own 1.7) */
+.cf input,.cf button{line-height:normal}
 </style></head><body><div id="root"><div class="c1">
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <div class="vign"></div>
