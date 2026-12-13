@@ -315,6 +315,12 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 .fqq{font-family:'KufiBlk','Noto Kufi Arabic',sans-serif;font-weight:900;font-size:clamp(17px,4.6vw,26px);line-height:1.45}
 .fqa{font-size:13px;line-height:1.9;color:var(--mute);margin-top:9px;max-width:34em}
 @media(min-width:760px){.fqlist{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}}
+
+/* reset-proof spacing: these matched the UA defaults on the live build; state them
+   explicitly so a host page's own reset cannot change the design */
+.pkn{margin:1em 0}
+.fqq{margin:1em 0}
+.calc input{min-height:48px}
 </style></head><body><div id="root"><div class="c1">
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <div class="vign"></div>
