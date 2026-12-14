@@ -365,7 +365,7 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 
 /* ---------- wide screens: the bar at the very top ---------- */
 .mbar{display:none}
-@media(min-width:1200px){
+@media(min-width:1024px){
   .mbar{display:block;position:fixed;z-index:90;top:0;left:0;right:0;height:46px;background:rgba(7,5,5,.9);border-bottom:1px solid rgba(246,239,231,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .mbar-in{display:flex;align-items:center;gap:14px;height:46px;padding:0 46px;font-family:'KufiM','Noto Kufi Arabic',sans-serif}
   .bsecs{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0}
@@ -379,6 +379,8 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
   .bdrop button{display:block;width:100%;text-align:start;font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:11px;line-height:1.6;color:#c9bcae;background:none;border:0;border-radius:8px;padding:8px 9px;cursor:pointer;white-space:nowrap}
   .bdrop button:hover,.bdrop button:focus-visible{background:rgba(246,239,231,.07);color:#f6efe7;outline:none}
   .bend{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .bqwrap{display:inline-flex}
+  .bsearchbtn{display:none}
   .bq{width:132px;font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:10px;color:#f6efe7;background:#150c09;border:1px solid rgba(246,239,231,.18);border-radius:8px;padding:6px 8px;outline:none}
   .bq:focus{border-color:#ff5a36}
   .blang{display:flex;gap:2px;direction:ltr}
@@ -398,6 +400,23 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 }
 
 .bwrap{position:relative;display:inline-flex}
+
+/* 1024-1199: same bar, tightened so the nine items and the tools still fit */
+@media(min-width:1024px) and (max-width:1199px){
+  .mbar-in{padding:0 20px;gap:8px}
+  .bsecs{gap:0}
+  .bi-b{font-size:9px;padding:6px 4px;gap:3px}
+  .bi-b .n{font-size:7.5px;letter-spacing:0}
+  .bi-b .c{font-size:6px}
+  .bq{width:180px;font-size:10px;padding:6px 8px}
+  .bsearchbtn{display:inline-flex}
+  .bqwrap{position:absolute;top:calc(100% + 8px);inset-inline-end:0;padding:8px;background:#0d0908;border:1px solid rgba(246,239,231,.18);border-radius:10px;display:none;z-index:3;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .bqwrap.on{display:block}
+  .bend{gap:4px}
+  .blang button,.bicon{min-width:22px;height:22px;font-size:8px;padding:4px 5px}
+  .bicon svg{width:11px;height:11px}
+  .top{top:46px}
+}
 </style></head><body><div id="root"><div class="c1">
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <div class="vign"></div>
@@ -1640,11 +1659,15 @@ boot(document.getElementById("root").firstElementChild);</script><script>
     if (!t) { var why = $('.whyidx span', sec); if (why) t = why.textContent.trim(); }
     return t ? t.replace(/^\s*[٠-٩0-9]+\s*·\s*/, '') : T('cover');
   }
+  function normDigits(v) {
+    if (cur() === 'ar') return v;
+    return String(v).replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+  }
   function secNum(sec) {
     var labs = $$('.lab', sec);
     var el = labs.length > 1 ? labs[1] : labs[0];
-    if (el) { var m = el.textContent.match(/^\s*([٠-٩0-9]+)/); if (m) return m[1]; }
-    return sec.getAttribute('data-idx') || '';
+    if (el) { var m = el.textContent.match(/^\s*([٠-٩0-9]+)/); if (m) return normDigits(m[1]); }
+    return normDigits(sec.getAttribute('data-idx') || '');
   }
   function secSubs(sec) {
     if ($$('.lab', sec).length > 1) return [];
@@ -1762,7 +1785,8 @@ boot(document.getElementById("root").firstElementChild);</script><script>
         '</div>';
     });
     h += '</div><div class="bend">';
-    h += '<input class="bq" id="bq" type="search" autocomplete="off" spellcheck="false" placeholder="' + esc(T('searchShort')) + '" aria-label="' + esc(T('search')) + '">';
+    h += '<span class="bwrap"><button type="button" class="bicon bsearchbtn" data-k="bsearch" aria-expanded="false" title="' + esc(T('search')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></button>' +
+      '<span class="bqwrap"><input class="bq" id="bq" type="search" autocomplete="off" spellcheck="false" placeholder="' + esc(T('searchShort')) + '" aria-label="' + esc(T('search')) + '"></span></span>';
     h += '<div class="blang">' + [['ar', 'ع'], ['en', 'EN'], ['fr', 'FR']].map(function (p) {
       return '<button type="button" data-k="setlang" data-v="' + p[0] + '" aria-pressed="' + (cur() === p[0]) + '" title="' + p[1] + '">' + p[1] + '</button>';
     }).join('') + '</div>';
@@ -1781,6 +1805,7 @@ boot(document.getElementById("root").firstElementChild);</script><script>
       var bb = $('.bi-b', d); if (bb) bb.setAttribute('aria-expanded', 'false');
     });
     $$('.bpop', mbarIn).forEach(function (p) { if (!except || !except.contains(p)) p.hidden = true; });
+    if (!except) { $$('.bqwrap', mbarIn).forEach(function (w) { w.classList.remove('on'); }); var sb = $('[data-k="bsearch"]', mbarIn); if (sb) sb.setAttribute('aria-expanded', 'false'); }
     var lk = $('[data-k="blook"]', mbarIn); if (lk && (!except || !except.contains(lk))) lk.setAttribute('aria-expanded', 'false');
   }
   function openDrop(d) {
@@ -1809,6 +1834,14 @@ boot(document.getElementById("root").firstElementChild);</script><script>
     if (k === 'setlang') { setLang(b.getAttribute('data-v')); return; }
     if (k === 'print') { closeDrops(); window.print(); return; }
     if (k === 'share') { closeDrops(); doShare(); return; }
+    if (k === 'bsearch') {
+      var wr = b.parentNode.querySelector('.bqwrap');
+      var openIt = !wr.classList.contains('on');
+      wr.classList.toggle('on', openIt);
+      b.setAttribute('aria-expanded', openIt ? 'true' : 'false');
+      if (openIt) setTimeout(function () { var inp = $('.bq', wr); if (inp) inp.focus(); }, 30);
+      return;
+    }
     if (k === 'blook') {
       var pop = b.parentNode.querySelector('.bpop');
       var willOpen = pop.hidden;
