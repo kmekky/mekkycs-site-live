@@ -325,6 +325,43 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 /* form controls: keep the browser's own line box, as on the live build, so a host
    reset's line-height cannot shrink the fields (the textarea keeps its own 1.7) */
 .cf input,.cf button{line-height:normal}
+/* unified page menu — site palette (night only) */
+.mshell{position:fixed;z-index:81;top:52px;left:20px;direction:ltr}
+@media(min-width:560px){.mshell{top:16px;left:20px}}
+.mbtn{display:inline-flex;align-items:center;gap:7px;font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1;padding:7px 10px;cursor:pointer;color:#cfc4b8;background:rgba(21,12,9,.72);border:1px solid rgba(246,239,231,.22);border-radius:10px;transition:color .2s,background .2s,border-color .2s}
+.mbtn i{font-style:normal;font-size:8px;opacity:.75}
+.mbtn:hover{color:#f6efe7;border-color:rgba(246,239,231,.5)}
+.mbtn[aria-expanded=true]{color:#150c09;background:#ff5a36;border-color:#ff5a36}
+.mbtn[aria-expanded=true] i{opacity:1}
+.mpanel{position:absolute;top:calc(100% + 8px);left:0;right:auto;width:min(340px,calc(100vw - 40px));max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;background:#0d0908;border:1px solid rgba(246,239,231,.18);border-radius:10px;padding:10px;box-shadow:0 26px 70px rgba(0,0,0,.66);-webkit-overflow-scrolling:touch}
+.mpanel[hidden]{display:none}
+.msearch{padding:0 0 8px;border-bottom:1px solid rgba(246,239,231,.12);margin-bottom:6px}
+.msearch[hidden]{display:none}
+.msearch input{width:100%;font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:11.5px;color:#f6efe7;background:#150c09;border:1px solid rgba(246,239,231,.2);border-radius:10px;padding:9px 10px;outline:none}
+.msearch input:focus{border-color:#ff5a36}
+.mi{display:flex;align-items:center;gap:8px;width:100%;text-align:start;font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:12px;font-weight:700;line-height:1.5;color:#e6dbcd;background:none;border:0;border-radius:10px;padding:9px 8px;cursor:pointer}
+.mi:hover,.mi:focus-visible{background:rgba(246,239,231,.07);color:#f6efe7;outline:none}
+.mi .n{color:#ff5a36;font-size:10px;letter-spacing:.06em;flex:0 0 auto}
+.mi .t{flex:0 1 auto;min-width:0}
+.mi .c{font-size:9px;color:#8d7f72;flex:0 0 auto;margin-inline-start:2px}
+.mi.on{background:rgba(255,90,54,.13);color:#f6efe7}
+.msub{padding:2px 0 6px}
+.msub[hidden]{display:none}
+.msub button{display:block;width:100%;text-align:start;font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:11.5px;line-height:1.6;color:#c9bcae;background:none;border:0;border-inline-start:2px solid rgba(255,90,54,.35);padding:7px 10px;margin:1px 0;cursor:pointer;border-radius:0 8px 8px 0}
+.msub button:hover,.msub button:focus-visible{background:rgba(246,239,231,.06);color:#f6efe7;outline:none}
+.mfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(246,239,231,.12)}
+.mfoot button{font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:11px;font-weight:700;color:#cfc4b8;background:#150c09;border:1px solid rgba(246,239,231,.18);border-radius:10px;padding:9px 8px;cursor:pointer}
+.mfoot button:hover,.mfoot button:focus-visible{color:#f6efe7;border-color:rgba(246,239,231,.45);outline:none}
+.mfoot button[aria-expanded=true]{color:#150c09;background:#ff5a36;border-color:#ff5a36}
+.mpop{grid-column:1 / -1;display:grid;gap:4px;padding:4px 0 2px}
+.mpop[hidden]{display:none}
+.mpop button{width:100%;text-align:start;padding:8px 10px}
+.mpop button.on{color:#150c09;background:#ff5a36;border-color:#ff5a36}
+.mpop button[disabled]{opacity:.45;cursor:not-allowed}
+.mpop .hint{font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:9.5px;color:#8d7f72;padding:2px 4px 0}
+.mtoast{position:fixed;z-index:82;bottom:24px;left:50%;transform:translateX(-50%);font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:11px;color:#150c09;background:#ff5a36;border-radius:10px;padding:9px 14px;opacity:0;pointer-events:none;transition:opacity .25s}
+.mtoast.on{opacity:1}
+
 </style></head><body><div id="root"><div class="c1">
 <svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <div class="vign"></div>
@@ -535,6 +572,15 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 </g></g>
 </g>
 </svg></div>
+<div class="mshell" id="mshell">
+  <button type="button" class="mbtn" id="btnMenu" aria-expanded="false" aria-controls="mpanel"><span id="mlbl">القائمة</span> <i aria-hidden="true">▾</i></button>
+  <div class="mpanel" id="mpanel" hidden role="dialog" aria-labelledby="mlbl">
+    <div class="msearch" id="msrow" hidden><input id="mq" type="search" autocomplete="off" spellcheck="false" placeholder="بحث في الصفحة…" aria-label="بحث في الصفحة"></div>
+    <div id="mlist"></div>
+    <div class="mfoot" id="mfoot"></div>
+  </div>
+</div>
+<div class="mtoast" id="mtoast" role="status" aria-live="polite"></div>
 </header>
 
 <section class="hero" id="hero" data-sec data-idx="٠١">
@@ -1521,4 +1567,171 @@ function boot(root) {
   });
 })();
 
-boot(document.getElementById("root").firstElementChild);</script></body></html>
+boot(document.getElementById("root").firstElementChild);</script><script>
+/* unified page menu — behaves like the page standard: button beside the title,
+   search under it, section items (with their sub-items) inside the panel,
+   "show everything" after the last section, then language / appearance / print / share. */
+(function () {
+  var TXT = {
+    ar: { menu: 'القائمة', search: 'بحث في الصفحة…', all: 'عرض كل شيء', lang: 'اللغة', look: 'المظهر', print: 'الطباعة', share: 'المشاركة', cover: 'الغلاف', night: 'ليلي', day: 'نهاري', dayOff: 'الموقع بوضع ليلي فقط', copied: 'تم نسخ الرابط', noHit: 'لا نتيجة في الصفحة' },
+    en: { menu: 'Menu', search: 'Search the page…', all: 'Show everything', lang: 'Language', look: 'Appearance', print: 'Print', share: 'Share', cover: 'Cover', night: 'Night', day: 'Day', dayOff: 'This site is night only', copied: 'Link copied', noHit: 'No match on the page' },
+    fr: { menu: 'Menu', search: 'Rechercher dans la page…', all: 'Tout afficher', lang: 'Langue', look: 'Apparence', print: 'Imprimer', share: 'Partager', cover: 'Couverture', night: 'Nuit', day: 'Jour', dayOff: 'Ce site est en mode nuit', copied: 'Lien copié', noHit: 'Aucun résultat' }
+  };
+  function cur() { var l = document.documentElement.lang || 'ar'; return TXT[l] ? l : 'ar'; }
+  function T(k) { return TXT[cur()][k]; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var shell, btn, panel, mlist, mfoot, srow, mq, toast, open = null;
+
+  function toastMsg(t) {
+    if (!toast) return;
+    toast.textContent = t; toast.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+
+  function secName(sec) {
+    var labs = $$('.lab', sec);
+    var el = labs.length > 1 ? labs[1] : labs[0];
+    var t = el ? el.textContent.trim() : '';
+    if (!t) { var why = $('.whyidx span', sec); if (why) t = why.textContent.trim(); }
+    return t ? t.replace(/^\s*[٠-٩0-9]+\s*·\s*/, '') : T('cover');
+  }
+  function secNum(sec) {
+    var labs = $$('.lab', sec);
+    var el = labs.length > 1 ? labs[1] : labs[0];
+    if (el) { var m = el.textContent.match(/^\s*([٠-٩0-9]+)/); if (m) return m[1]; }
+    return sec.getAttribute('data-idx') || '';
+  }
+  function secSubs(sec) {
+    if ($$('.lab', sec).length > 1) return [];
+    return $$('.stage .st b, .ledger dt, .pkn, .fqq', sec).map(function (el) { return { el: el, name: el.textContent.trim() }; });
+  }
+
+  function goTo(el) {
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 84;
+    try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  function setOpen(v) {
+    open = v;
+    panel.hidden = !v;
+    btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if (v) {
+      panel.setAttribute('dir', document.documentElement.dir || 'rtl');
+      render();
+      srow.hidden = false;
+      mq.value = ''; mq.placeholder = T('search');
+      setTimeout(function () { try { mq.focus({ preventScroll: true }); } catch (e) { } }, 30);
+    } else {
+      srow.hidden = true;
+    }
+  }
+
+  function render() {
+    var l = T('menu');
+    $('#mlbl').textContent = l;
+    var secs = $$('[data-sec]');
+    var q = (mq && mq.value || '').trim().toLowerCase();
+    var h = '';
+    secs.forEach(function (sec, i) {
+      var name = secName(sec), subs = secSubs(sec);
+      var hay = (name + ' ' + subs.map(function (s) { return s.name; }).join(' ')).toLowerCase();
+      if (q && hay.indexOf(q) < 0) return;
+      var isOpen = open === 'sec' + i;
+      h += '<button type="button" class="mi' + (isOpen ? ' on' : '') + '" data-k="sec" data-i="' + i + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+        '<span class="n">' + esc(secNum(sec)) + '</span><span class="t">' + esc(name) + '</span>' +
+        (subs.length ? '<span class="c">' + (isOpen ? '▴' : '▾') + '</span>' : '') + '</button>';
+      if (isOpen && subs.length) {
+        h += '<div class="msub">' + subs.map(function (s, k) {
+          return '<button type="button" data-k="sub" data-i="' + i + '" data-j="' + k + '">' + esc(s.name) + '</button>';
+        }).join('') + '</div>';
+      }
+    });
+    if (!q) h += '<button type="button" class="mi" data-k="all"><span class="t">' + esc(T('all')) + '</span></button>';
+    else if (!h) h = '<button type="button" class="mi" data-k="all"><span class="t">' + esc(T('noHit')) + '</span></button>';
+    if (q) h += '<button type="button" class="mi" data-k="all"><span class="t">' + esc(T('all')) + '</span></button>';
+    mlist.innerHTML = h;
+
+    mfoot.innerHTML =
+      '<button type="button" data-k="lang" aria-expanded="' + (open === 'lang') + '">' + esc(T('lang')) + '</button>' +
+      '<button type="button" data-k="look" aria-expanded="' + (open === 'look') + '">' + esc(T('look')) + '</button>' +
+      '<button type="button" data-k="print">' + esc(T('print')) + '</button>' +
+      '<button type="button" data-k="share">' + esc(T('share')) + '</button>' +
+      (open === 'lang' ? '<div class="mpop">' + [['ar', 'العربية'], ['en', 'English'], ['fr', 'Français']].map(function (p) {
+        return '<button type="button" data-k="setlang" data-v="' + p[0] + '" class="' + (cur() === p[0] ? 'on' : '') + '">' + p[1] + '</button>';
+      }).join('') + '</div>' : '') +
+      (open === 'look' ? '<div class="mpop"><button type="button" class="on" data-k="noop">' + esc(T('night')) + '</button><button type="button" disabled>' + esc(T('day')) + '</button><span class="hint">' + esc(T('dayOff')) + '</span></div>' : '');
+  }
+
+  function jumpFirstMatch(q) {
+    q = q.toLowerCase();
+    var hit = $$('[data-sec]').filter(function (sec) { return (sec.textContent || '').toLowerCase().indexOf(q) > -1; })[0];
+    if (!hit) { toastMsg(T('noHit')); return false; }
+    goTo(hit); return true;
+  }
+
+  function onPanelClick(e) {
+    var b = e.target.closest ? e.target.closest('button[data-k]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-k'), i = +b.getAttribute('data-i'), j = +b.getAttribute('data-j');
+    if (k === 'sec') {
+      var sec = $$('[data-sec]')[i];
+      if (!sec) return;
+      var subs = secSubs(sec);
+      if (subs.length) { open = (open === 'sec' + i) ? null : 'sec' + i; render(); return; }
+      goTo(sec); setOpen(null); return;
+    }
+    if (k === 'sub') {
+      var sec2 = $$('[data-sec]')[i]; if (!sec2) return;
+      var s2 = secSubs(sec2)[j]; if (!s2) return;
+      goTo(s2.el); setOpen(null); return;
+    }
+    if (k === 'all') { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, 0); } setOpen(null); return; }
+    if (k === 'lang' || k === 'look') { open = (open === k) ? null : k; render(); return; }
+    if (k === 'print') { setOpen(null); setTimeout(function () { window.print(); }, 80); return; }
+    if (k === 'share') {
+      var url = location.href;
+      if (navigator.share) { navigator.share({ title: document.title, url: url })['catch'](function () { }); setOpen(null); return; }
+      var done = function () { toastMsg(T('copied')); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
+      else done();
+      return;
+    }
+    if (k === 'setlang') {
+      var v = b.getAttribute('data-v');
+      var lb = $('.langsw button[data-l="' + v + '"]');
+      if (lb) lb.click();
+      else if (window.__applyLang) window.__applyLang(v);
+      setOpen(null); return;
+    }
+    if (k === 'noop') return;
+  }
+
+  function init() {
+    shell = $('#mshell'); btn = $('#btnMenu'); panel = $('#mpanel');
+    mlist = $('#mlist'); mfoot = $('#mfoot'); srow = $('#msrow'); mq = $('#mq'); toast = $('#mtoast');
+    if (!shell || !btn) return;
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!open); });
+    panel.addEventListener('click', function (e) { e.stopPropagation(); onPanelClick(e); });
+    document.addEventListener('click', function (e) { if (open && !shell.contains(e.target)) setOpen(null); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { setOpen(null); btn.focus(); } });
+    mq.addEventListener('input', function () { open = 'sec'; render(); });
+    mq.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { var q = mq.value.trim(); if (q && jumpFirstMatch(q)) setOpen(null); }
+    });
+    if (window.MutationObserver) {
+      new MutationObserver(function () { if (open) render(); else $('#mlbl').textContent = T('menu'); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    }
+    $('#mlbl').textContent = T('menu');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body></html>
