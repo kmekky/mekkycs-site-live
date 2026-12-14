@@ -327,7 +327,7 @@ html[dir=ltr] .pbig,html[dir=ltr] .lead2,html[dir=ltr] .big2{letter-spacing:-.01
 .cf input,.cf button{line-height:normal}
 /* unified page menu — site palette (night only)
    mobile: menu button + panel.  wide: horizontal bar at the very top. */
-.mshell{position:fixed;z-index:81;top:52px;left:20px;direction:ltr}
+.mshell{position:fixed;z-index:95;top:52px;left:20px;direction:ltr}
 @media(min-width:560px){.mshell{top:16px;left:20px}}
 .mbtn{display:inline-flex;align-items:center;gap:7px;font-family:'KufiM','Noto Kufi Arabic',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1;padding:7px 10px;cursor:pointer;color:#cfc4b8;background:rgba(21,12,9,.72);border:1px solid rgba(246,239,231,.22);border-radius:10px;transition:color .2s,background .2s,border-color .2s}
 .mbtn i{font-style:normal;font-size:8px;opacity:.75}
@@ -1820,6 +1820,39 @@ boot(document.getElementById("root").firstElementChild);</script><script>
     if (k === 'noop') return;
   }
 
+  function rectsOverlap(a, b) { return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom); }
+  /* keep the phone menu button clear of the logo in both directions and at every width */
+  function placeShell() {
+    if (!shell) return;
+    var vw = window.innerWidth;
+    var brand = document.querySelector('.brand'), lan = document.querySelector('.langsw');
+    var br = brand ? brand.getBoundingClientRect() : null;
+    var lr = lan ? lan.getBoundingClientRect() : null;
+    var w = shell.offsetWidth || 72, h = shell.offsetHeight || 28;
+    var cands = [];
+    if (lr) cands.push([Math.round(lr.left), Math.round(lr.bottom + 8)]);
+    if (br) cands.push([Math.round(br.left), Math.round(br.bottom + 8)]);
+    cands.push([20, 48]);
+    cands.push([vw - w - 20, 48]);
+    var pick = cands[cands.length - 1];
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      var r = { left: c[0], right: c[0] + w, top: c[1], bottom: c[1] + h };
+      if (r.left < 8 || r.right > vw - 8) continue;
+      if (br && rectsOverlap(r, br)) continue;
+      if (lr && rectsOverlap(r, lr)) continue;
+      pick = c; break;
+    }
+    shell.style.left = pick[0] + 'px';
+    shell.style.right = 'auto';
+    shell.style.top = pick[1] + 'px';
+    if (panel) {
+      var room = vw - (pick[0] + w);
+      panel.style.left = room < 348 ? 'auto' : '0';
+      panel.style.right = room < 348 ? '0' : 'auto';
+    }
+  }
+
   function init() {
     shell = $('#mshell'); btn = $('#btnMenu'); panel = $('#mpanel');
     mlist = $('#mlist'); mfoot = $('#mfoot'); srow = $('#msrow'); mq = $('#mq'); toast = $('#mtoast');
@@ -1867,10 +1900,15 @@ boot(document.getElementById("root").firstElementChild);</script><script>
     if (window.MutationObserver) {
       new MutationObserver(function () {
         renderBar();
+        placeShell();
         if (open) renderPanel(); else $('#mlbl').textContent = T('menu');
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
     }
     $('#mlbl').textContent = T('menu');
+    placeShell();
+    window.addEventListener('resize', function () { clearTimeout(placeShell._t); placeShell._t = setTimeout(placeShell, 120); });
+    window.addEventListener('orientationchange', function () { setTimeout(placeShell, 200); });
+    if (window.ResizeObserver) { try { new ResizeObserver(function () { placeShell(); }).observe(document.body); } catch (e) { } }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
